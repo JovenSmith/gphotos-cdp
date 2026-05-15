@@ -168,6 +168,13 @@ func (s *Session) NewContext() (context.Context, context.CancelFunc) {
 		// undo DisableGPU from above
 		opts = append(opts, chromedp.Flag("disable-gpu", false))
 	}
+	// Disable automation tells so Google does not show the
+	// "This browser or app may not be secure" sign-in block.
+	opts = append(opts,
+		chromedp.Flag("enable-automation", false),
+		chromedp.Flag("disable-blink-features", "AutomationControlled"),
+		chromedp.Flag("excludeSwitches", "enable-automation"),
+	)
 	ctx, cancel := chromedp.NewExecAllocator(context.Background(), opts...)
 	s.parentContext = ctx
 	s.parentCancel = cancel
